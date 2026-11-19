@@ -30,6 +30,8 @@ struct DefaultHashMapTraits(Key) {
 	@safe {
 		static if (__traits(isFinalClass, Key) && &Unqual!Key.init.toHash is &Object.init.toHash)
 			return () @trusted { return cast(size_t)cast(void*)k; } ();
+		else static if (__traits(compiles, const(Key).init.toHash()))
+			return k.toHash();
 		else static if (__traits(compiles, Key.init.toHash()))
 			return () @trusted { return (cast(Key)k).toHash(); } ();
 		else static if (__traits(compiles, Key.init.toHashShared()))
