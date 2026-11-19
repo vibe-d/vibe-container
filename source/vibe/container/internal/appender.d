@@ -269,6 +269,7 @@ struct FixedAppender(ArrayType : E[], size_t NELEM, BufferOverflowMode OM = Buff
 		} else static if (OM == BufferOverflowMode.ignore) {
 			if (m_fill + arr.length > m_data.length) {
 				put(arr[0 .. m_data.length - m_fill]);
+				m_fill = m_data.length;
 				return;
 			}
 		}
@@ -319,6 +320,10 @@ unittest {
 	fa3.put('\a');
 	fa3.put("bc");
 	assert(fa3.data == "foo: 4");
+	fa3.clear();
+	fa3.put("ab");
+	fa3.put("cdefgh");
+	assert(fa3.data == "abcdef");
 }
 
 
