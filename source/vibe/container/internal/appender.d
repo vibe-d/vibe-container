@@ -269,7 +269,6 @@ struct FixedAppender(ArrayType : E[], size_t NELEM, BufferOverflowMode OM = Buff
 		} else static if (OM == BufferOverflowMode.ignore) {
 			if (m_fill + arr.length > m_data.length) {
 				put(arr[0 .. m_data.length - m_fill]);
-				m_fill = m_data.length;
 				return;
 			}
 		}
