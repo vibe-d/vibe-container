@@ -30,7 +30,7 @@ struct Array(T, Allocator = GCAllocator)
 
 
 	/// Determines whether the array is currently empty.
-	bool empty() const { return m_length == 0; }
+	@property bool empty() const { return m_length == 0; }
 
 	/** The current number of elements.
 
@@ -38,9 +38,9 @@ struct Array(T, Allocator = GCAllocator)
 		buffer, but instead will only make use of a smaller portion. This
 		enables increasing the length later without having to re-allocate.
 	*/
-	size_t length() const { return m_length; }
+	@property size_t length() const { return m_length; }
 	/// ditto
-	void length(size_t count)
+	@property void length(size_t count)
 	@safe {
 		if (count == m_length) return;
 
@@ -61,6 +61,14 @@ struct Array(T, Allocator = GCAllocator)
 		assert(count <= m_table.length, "Resized table not large enough for requested length!?");
 		m_length = count;
 	}
+	/// ditto
+	size_t opDollar() const { return m_length; }
+
+	/// The first element of the array (index `0`)
+	@property ref inout(T) front() inout { return m_table[0]; }
+
+	/// The last element of the array (index `length - 1`)
+	@property ref inout(T) back() inout { return m_table[m_length-1]; }
 
 	/// Appends elements to the end of the array
 	void insertBack(T element)
